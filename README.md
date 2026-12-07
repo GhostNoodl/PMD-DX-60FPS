@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.1-ffcb05?style=for-the-badge">
+  <a href="https://github.com/GhostNoodl/PMD-DX-60FPS/releases/latest"><img alt="Download" src="https://img.shields.io/badge/download-v1.1-ffcb05?style=for-the-badge"></a>
   <img alt="Game version" src="https://img.shields.io/badge/game-1.0.0-3b6fb6?style=for-the-badge">
   <img alt="Frame rate" src="https://img.shields.io/badge/frame%20rate-60%20FPS-4caf50?style=for-the-badge">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-lightgrey?style=for-the-badge">
@@ -31,7 +31,7 @@ The game normally runs at a hard 30 FPS, and simply unlocking the frame rate mak
 
 ## 📦 Install (Peanuts Native)
 
-1. Download [`PMD-DX-60FPS-v1.1.zip`](dist/PMD-DX-60FPS-v1.1.zip).
+1. Download `PMD-DX-60FPS-v1.1.zip` from the [latest release](https://github.com/GhostNoodl/PMD-DX-60FPS/releases/latest).
 2. In Peanuts Native open the game's page, then **Mods & Cheats**, then **Add**, and pick the zip.
 3. Enable the mod. Peanuts Native rebuilds the game with the patch applied.
 
