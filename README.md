@@ -12,6 +12,12 @@
   <img alt="License" src="https://img.shields.io/badge/license-MIT-lightgrey?style=for-the-badge">
 </p>
 
+<p align="center">
+  <img src="screenshots/town-60fps.jpg" alt="Pokémon Square running at 60 FPS" width="49%">
+  <img src="screenshots/dungeon-60fps.jpg" alt="Tiny Woods dungeon running at 60 FPS" width="49%">
+</p>
+<p align="center"><sub>Running on an AYN Odin 3 with Peanuts Native. FPS counter in the top right.</sub></p>
+
 ---
 
 The game normally runs at a hard 30 FPS, and simply unlocking the frame rate makes everything run at **double speed**. This mod renders at 60 while keeping the game logic at its original pace, then smooths the parts that would otherwise still look like 30.
