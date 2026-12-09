@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GhostNoodl/PMD-DX-60FPS/releases/latest"><img alt="Download" src="https://img.shields.io/badge/download-v1.1-ffcb05?style=for-the-badge"></a>
+  <a href="https://github.com/GhostNoodl/PMD-DX-60FPS/releases/latest"><img alt="Download" src="https://img.shields.io/badge/download-v1.2-ffcb05?style=for-the-badge"></a>
   <img alt="Game version" src="https://img.shields.io/badge/game-1.0.0-3b6fb6?style=for-the-badge">
   <img alt="Frame rate" src="https://img.shields.io/badge/frame%20rate-60%20FPS-4caf50?style=for-the-badge">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-lightgrey?style=for-the-badge">
@@ -37,7 +37,7 @@ The game normally runs at a hard 30 FPS, and simply unlocking the frame rate mak
 
 ## 📦 Install (Peanuts Native)
 
-1. Download `PMD-DX-60FPS-v1.1.zip` from the [latest release](https://github.com/GhostNoodl/PMD-DX-60FPS/releases/latest).
+1. Download `PMD-DX-60FPS-v1.2.zip` from the [latest release](https://github.com/GhostNoodl/PMD-DX-60FPS/releases/latest).
 2. In Peanuts Native open the game's page, then **Mods & Cheats**, then **Add**, and pick the zip.
 3. Enable the mod. Peanuts Native rebuilds the game with the patch applied.
 
@@ -49,14 +49,16 @@ The zip is a standard `exefs` patch (`PMD-DX-60FPS/exefs/<build id>.pchtxt`), so
 | --- | --- |
 | Frame rate | VSync interval 1 and a 60 FPS target everywhere the game forces 30 |
 | Game speed | The native game engine ticks on every other frame, so logic stays at 30 Hz while everything Unity draws runs at 60 |
-| Menus | Held-button repeat timing doubled in frames, so menus scroll at the original speed |
-| Text | Message window letter delay and auto-close timing doubled in frames |
+| Input | Button presses and hold-to-repeat are read in step with the engine tick, so every press registers exactly once and menus scroll at the original speed |
+| Menus | The menu task scheduler runs in step with the engine tick, like the original game, so frame-counted menu flows keep their speed |
+| Text and timers | Message text waits are doubled only where text is stepped every rendered frame, and code stepped on the engine tick gets two frames of delta time |
 | Minimap | Refreshes in step with the engine tick, which fixes icon flicker |
 | Dungeon movement | Pokémon, the camera and the rings under Pokémon are shown at the halfway point between engine ticks, so walking is a true 60 FPS glide |
 
 ## ⚠️ Known limitations
 
 - Turning on the spot, attack effects and projectiles still update at the engine's 30 Hz. They play at the right speed, they are just not interpolated.
+- One crash has been seen in testing (once, about 27 minutes into a session, on a background thread with no mod code involved). The cause is unknown. If you get a crash, please open an issue with the log.
 - Tested through normal play in town and dungeons. Every cutscene and boss has not been checked. Reports are welcome.
 
 ## 🔧 How it works

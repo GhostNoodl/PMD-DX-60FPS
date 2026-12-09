@@ -1,5 +1,5 @@
 # Pokemon Mystery Dungeon: Rescue Team DX (01003D200BAA2000), base game 1.0.0 only
-# 60 FPS mod v1.1: 60 FPS rendering at normal game speed, with smoothed dungeon movement.
+# 60 FPS mod v1.2: 60 FPS rendering at normal game speed, with smoothed dungeon movement.
 @nsobid-CA19D0695861144B8A0FD0C438264A76
 
 @flag offset_shift 0x100
@@ -19,18 +19,6 @@
 007281A8 20008052
 // Bootstrap: targetFrameRate 30 -> 60
 007281B4 80078052
-// Native engine tick (GameSystem._FixedUpdate) runs only on even frames
-// (stub lives in the unused debug function GameSystem.DrawFPSUpdate)
-00723240 FD7BBEA9E00B00F9E0031FAAF51E3C94E803002AE00B40F9FD7BC2A848000037B8FEFF17C0035FD6
-0072369C E9FEFF97
-00723700 D0FEFF97
-// InputSystem.Update: held-button repeat, start after 16 frames (was 8), then every 4 frames (was 2)
-008F6024 09050012
-008F6028 1F410071
-// Message window: wait twice as many frames between letters and before auto-close
-00E2FF7C 1F05096B
-00E3119C 1F05096B
-00E30084 1F05096B
 // Dungeon minimap (AutoMap.Update): refresh only on even frames, in step with the native engine that feeds it icon positions
 00723270 FD7BBEA9E00B00F9E0031FAAE91E3C94E803002AE00B40F9FD7BC2A868000037EC0F17FCD0190514C0035FD6
 008699D0 28E6FA17
@@ -51,5 +39,26 @@
 007232E4 F30B40F9FD7BC3A8C0035FD6
 00BA1D10 A505EE97
 00BA1BB0 14000014
+// --- Tick alignment ---
+// Shared stub block in the unused debug function DebugMemoryInfo.GetString
+0098FF80 FD7BBEA9E00B00F9E0031FAAA56B3294E803002AE00B40F9FD7BC2A8A8000037D01C02B03100805211E61E39654BF617C0035FD6D01C02B01FE61E39FD7B41A9F44FC2A8C0035FD6FD7BBEA9E00B00F9E0031FAA936B3294E803002AE00B40F9FD7BC2A8A8000037D01C02B03100805211E61E392F4FF617C0035FD6D01C02B01FE61E39FD7B45A9F44F44A9F65743A9FF830191C0035FD6D01C029010E65E39700000351F05096BC0035FD61F01096BC0035FD6FD7BBEA9E00701A9E0031FAA786B3294E803002AE00741A9FD7BC2A8D01C02901FE61E3968000037E2031FAAA897FD171F7C08A9C0035FD6FD7BBFA907000094D01C029010E65E39500000340028201EFD7BC1A8C0035FD6F30F1EF8296A3214
+// Native engine tick (GameSystem._FixedUpdate) runs only on even frames; a flag marks "code is being stepped at tick rate"
+0072369C 39B20994
+00723700 20B20994
+00722E2C 62B40914
+// UI task scheduler (GameSystem.UpdateTask_) also runs only on even frames, like in the original 30 FPS game
+007235D0 7EB20994
+00723DD4 8AB00914
+// Input: button edges and key repeat are computed on even frames and cleared on odd frames, so every reader sees each press exactly once
+00723528 C3B20994
+// Input: tap timers count two frames of time per update
+008F5FB0 0828201E
+008F61AC E1D134940028201E68BE40BD0039201E
+// Message window: wait twice as many frames between letters and before auto-close, but only when stepped every rendered frame
+00E2FF7C 2780ED97
+00E3119C 9F7BED97
+00E30084 E57FED97
+// Time.deltaTime: code stepped at tick rate gets two frames of time per step (waits and timers in dungeon dialogs and UI tasks)
+0162A930 CF95CD17
 
 @stop
